@@ -15,7 +15,3 @@ def main() -> None:
         oNews = ca.read_cache()
         for i, j in oNews.items():
             print(i, j)
-
-
-if __name__ == "__main__":
-    main()
