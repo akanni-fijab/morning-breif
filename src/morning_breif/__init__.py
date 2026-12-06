@@ -1,4 +1,4 @@
-import requests
+import socket
 
 from . import caching as ca
 
@@ -6,12 +6,14 @@ from . import caching as ca
 def main() -> None:
     # check online if network availabe or do local if online
     try:
+        socket.create_connection(("8.8.8.8", 53), timeout=5)
         fNews = ca.write_cache()
         for i, j in fNews.items():
             print(f"{i},    {j}")
         print(ca.fetch_weather())
 
-    except requests.RequestException:
+    except OSError:
         oNews = ca.read_cache()
         for i, j in oNews.items():
             print(i, j)
+        print(ca.fetch_weather())
