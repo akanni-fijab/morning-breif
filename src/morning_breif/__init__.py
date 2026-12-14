@@ -5,6 +5,8 @@ from tabulate import tabulate
 from . import caching as ca
 
 
+
+
 def main() -> None:
     # check online if network availabe or do local if online
     try:
