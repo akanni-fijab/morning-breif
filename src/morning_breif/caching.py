@@ -1,5 +1,7 @@
-import sys
+# import argparse
 import sqlite3
+
+# import
 from contextlib import closing
 from pathlib import Path
 
@@ -9,31 +11,24 @@ import requests
 
 
 def fetch_weather() -> str:
-    try:
-        query = requests.get(url=WEATHER_URL, timeout=5)
-        j_obj = query.json()
-    except requests.RequestException, KeyError:
-        return "Weather unavailable right now."
+
+    query = requests.get(url=WEATHER_URL, timeout=5)
+    j_obj = query.json()
 
     return (
-        f"location is abuja lattitude: {j_obj['latitude']} longitude: {j_obj['longitude']}\n"
+        f"location is abuja latitude: {j_obj['latitude']} longitude: {j_obj['longitude']}\n"
         f"temperature: {j_obj['current']['temperature_2m']} and wind speed {j_obj['current']['wind_speed_10m']}"
     )
 
-
-def fetch_stories(nArticles=None) -> dict:
+def fetch_stories(n_articles: int = 10) -> dict:
     url = "https://lobste.rs/hottest.json"
     query = requests.get(url=url, timeout=5)
     stories = {}
     j_obj = query.json()
-    if nArticles == None:
-        for i in range(10):
-            stories[j_obj[i]["title"]] = f"{j_obj[i]['url']}"
-        return stories
-    else:
-        for i in range(int(sys.argv[1])):
-            stories[j_obj[i]["title"]] = f"{j_obj[i]['url']}"
-        return stories
+
+    for item in j_obj[:n_articles]:
+        stories[item["title"]] = item["url"]
+    return stories
 
 
 CACHE_DIR = Path.home() / ".cache" / "morning-brief"
@@ -48,8 +43,8 @@ WEATHER_URL = (
 )
 
 
-def write_cache() -> dict:
-    story_dict = fetch_stories(sys.argv[1])
+def write_cache(n_articles: int = 10) -> dict:
+    story_dict = fetch_stories(n_articles)
 
     with closing(sqlite3.connect(DB_PATH)) as con, con:
         con.execute(
