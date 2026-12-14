@@ -13,6 +13,7 @@ def fetch_stories() -> dict:
         # print(f"{i}.", )
     return stories
 
+# print(fetch_stories())
 
 # sing = fetch_stories()
 # for i in range(1, len(sing)):
