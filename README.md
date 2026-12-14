@@ -68,6 +68,13 @@ python -m morning_brief --help
 location is abuja latitude: 9.25 longitude: 6.9375
 temperature: 28.4 and wind speed 6.2
 
+
+## Showcase
+
+Running `python -m morning_brief -n 5` displays the top 5 Lobsters stories in a `heavy_grid` table alongside the current Abuja weather summary:
+
+![Morning Brief CLI output showing a table of top Lobsters articles and Abuja weather](showcase.png)
+
 ```
 
 ## Caching & Offline Behavior
